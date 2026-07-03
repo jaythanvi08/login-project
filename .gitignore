@@ -1,0 +1,8 @@
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# Unrelated saved webpage, not part of the login project
+form.html
+form_files/
