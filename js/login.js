@@ -22,4 +22,19 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('loginEmail', email);
         window.location.href = 'login2.html';
     });
+
+    const toggleButton = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    const eyeIcon = toggleButton.querySelector('.icon-eye');
+    const eyeOffIcon = toggleButton.querySelector('.icon-eye-off');
+
+    toggleButton.addEventListener('click', () => {
+        const isVisible = passwordInput.type === 'text';
+
+        passwordInput.type = isVisible ? 'password' : 'text';
+        eyeIcon.hidden = !isVisible;
+        eyeOffIcon.hidden = isVisible;
+        toggleButton.setAttribute('aria-label', isVisible ? 'Show password' : 'Hide password');
+        toggleButton.setAttribute('aria-pressed', String(!isVisible));
+    });
 });
